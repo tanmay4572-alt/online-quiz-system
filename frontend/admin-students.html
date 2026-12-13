@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Students</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="admin wide">
+<main>
+  <header class="hero">
+    <div><h1>Students</h1><p>Add, edit, activate or deactivate students</p></div>
+    <nav><a href="admin.html">Dashboard</a><a href="admin-students.html">Students</a><a href="admin-subjects.html">Subjects</a><a href="admin-questions.html">Question bank</a><a href="admin-quizzes.html">Quizzes</a><a href="admin-results.html">Results</a><a href="admin-accounts.html">Admins</a><button id="logout">Logout</button></nav>
+  </header>
+  <section>
+    <h2 id="form-title">Add a student</h2>
+    <form id="form" class="grid">
+      <label>Name<input id="name" maxlength="100" required></label>
+      <label>Email<input id="email" type="email" maxlength="120" required></label>
+      <label>Mobile<input id="mobile" maxlength="15"></label>
+      <label>Course<input id="course" maxlength="80"></label>
+      <label>Password<input id="password" type="password" autocomplete="new-password"></label>
+      <button>Save student</button>
+      <button id="cancel" type="button" hidden>Cancel edit</button>
+    </form>
+  </section>
+  <section>
+    <h2>Registered students</h2>
+    <table><thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Mobile</th><th>Course</th><th>Status</th><th>Actions</th></tr></thead>
+    <tbody id="rows"></tbody></table>
+  </section>
+<p id="message"></p>
+</main>
+<script src="api.js"></script>
+<script src="admin-students.js"></script>
+</body>
+</html>

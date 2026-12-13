@@ -3,14 +3,11 @@ const values = (ids) => Object.fromEntries(ids.map((id) => [id, $(id).value]));
 let quizzes = [];
 
 const selected = () => quizzes.find((q) => String(q.id) === $("quiz").value);
-function say(text) {
-  $("message").textContent = text;
-  $("message").className = "success";
-}
 
 async function loadQuestions() {
   const quiz = selected();
   $("question-form").hidden = $("toggle").hidden = !quiz;
+  await loadBank(quiz);
   if (!quiz) return $("questions").replaceChildren(make("li", "Create a quiz first"));
   $("toggle").textContent = quiz.is_active ? "Hide from students" : "Show to students";
   const list = await api(`/api/admin/quizzes/${quiz.id}/questions`);
@@ -26,6 +23,37 @@ async function loadQuestions() {
     return item;
   }));
 }
+
+async function loadBank(quiz) {
+  const list = quiz ? await api(`/api/admin/quizzes/${quiz.id}/available`) : [];
+  $("bank").hidden = !quiz;
+  $("add-selected").hidden = !list.length;
+  const rows = list.map((q) => {
+    const tick = document.createElement("input");
+    tick.type = "checkbox";
+    tick.value = q.id;
+    const marks = document.createElement("input");
+    marks.type = "number";
+    marks.min = 1;
+    marks.value = q.marks;
+    marks.className = "marks";
+    return tableRow([tick, q.question, q.difficulty, marks]);
+  });
+  $("available").replaceChildren(...(rows.length ? rows :
+    [tableRow(["", "No other questions for this subject in the bank", "", ""])]));
+}
+
+$("add-selected").onclick = async () => {
+  $("message").textContent = "";
+  const quiz = selected();
+  const items = [...$("available").rows]
+    .filter((row) => row.querySelector('input[type="checkbox"]')?.checked)
+    .map((row) => ({ id: row.querySelector('input[type="checkbox"]').value,
+                     marks: row.querySelector(".marks").value }));
+  await api(`/api/admin/quizzes/${quiz.id}/select`, { items });
+  await loadQuizzes(quiz.id);
+  say("Questions added.");
+};
 
 async function loadQuizzes(keep) {
   quizzes = await api("/api/admin/quizzes");

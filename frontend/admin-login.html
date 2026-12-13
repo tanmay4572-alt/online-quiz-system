@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>Admin Login</h1>
+<form id="login" data-role="admin">
+  <input id="user" type="text" placeholder="Username" required>
+  <input id="password" type="password" placeholder="Password" required>
+  <button>Login</button>
+</form>
+<p><a href="register.html?type=admin">Create an admin account</a></p>
+<p><a href="index.html">Student login</a></p>
+<p id="message"></p>
+</main>
+<script src="api.js"></script>
+<script src="login.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Question Bank</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="admin wide">
+<main>
+  <header class="hero">
+    <div><h1>Question Bank</h1><p>Add, edit, delete and filter questions</p></div>
+    <nav><a href="admin.html">Dashboard</a><a href="admin-students.html">Students</a><a href="admin-subjects.html">Subjects</a><a href="admin-questions.html">Question bank</a><a href="admin-quizzes.html">Quizzes</a><a href="admin-results.html">Results</a><a href="admin-accounts.html">Admins</a><button id="logout">Logout</button></nav>
+  </header>
+  <section>
+    <h2 id="form-title">Add a question</h2>
+    <form id="form" class="grid">
+      <label>Subject<select id="subject_id" required></select></label>
+      <label class="full">Question<textarea id="question" rows="3" required></textarea></label>
+      <label>Option A<input id="option_a" maxlength="255" required></label>
+      <label>Option B<input id="option_b" maxlength="255" required></label>
+      <label>Option C<input id="option_c" maxlength="255" required></label>
+      <label>Option D<input id="option_d" maxlength="255" required></label>
+      <label>Correct answer<select id="correct_option"><option>A</option><option>B</option><option>C</option><option>D</option></select></label>
+      <label>Marks<input id="marks" type="number" min="1" value="1" required></label>
+      <label>Difficulty<select id="difficulty"><option>Easy</option><option>Medium</option><option>Hard</option></select></label>
+      <button>Save question</button>
+      <button id="cancel" type="button" hidden>Cancel edit</button>
+    </form>
+  </section>
+  <section>
+    <h2>All questions</h2>
+    <div class="grid">
+      <label>Filter by subject<select id="filter_subject"></select></label>
+      <label>Filter by difficulty<select id="filter_difficulty"><option value="">All levels</option><option>Easy</option><option>Medium</option><option>Hard</option></select></label>
+    </div>
+    <table><thead><tr><th>ID</th><th>Question</th><th>Subject</th><th>Answer</th><th>Marks</th><th>Level</th><th>Actions</th></tr></thead>
+    <tbody id="rows"></tbody></table>
+  </section>
+<p id="message"></p>
+</main>
+<script src="api.js"></script>
+<script src="admin-questions.js"></script>
+</body>
+</html>

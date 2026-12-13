@@ -33,31 +33,4 @@ async function loadStats() {
   document.getElementById("recent").replaceChildren(...rows);
 }
 
-async function loadSubjects() {
-  const subjects = await api("/api/admin/subjects");
-  document.getElementById("subjects").replaceChildren(...subjects.map((s) => {
-    const item = make("li", s.name);
-    const remove = make("button", "✕");
-    remove.className = "chip-delete";
-    remove.title = `Delete ${s.name}`;
-    remove.onclick = async () => {
-      if (!confirm(`Delete "${s.name}"? Its quizzes, questions and student results will also be deleted. This cannot be undone.`)) return;
-      await api(`/api/admin/subjects/${s.id}/delete`, {});
-      loadSubjects();
-      loadStats();
-    };
-    item.append(remove);
-    return item;
-  }));
-}
-
-document.getElementById("add").onsubmit = async (event) => {
-  event.preventDefault();
-  await api("/api/admin/subjects", { name: document.getElementById("name").value });
-  event.target.reset();
-  document.getElementById("message").textContent = "";
-  loadSubjects();
-};
-
 loadStats();
-loadSubjects();

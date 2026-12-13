@@ -1,7 +1,7 @@
 document.getElementById("login").onsubmit = async (event) => {
   event.preventDefault();
   const data = await api("/api/login", {
-    role: document.getElementById("role").value,
+    role: event.target.dataset.role,
     user: document.getElementById("user").value,
     password: document.getElementById("password").value,
   });

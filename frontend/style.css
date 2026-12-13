@@ -64,3 +64,8 @@ textarea { display: block; width: 100%; margin: 10px 0; padding: 12px 14px; font
 button.danger { background: #e11d48; padding: 6px 14px; }
 .chip-delete { background: none; color: #be123c; padding: 0 0 0 8px; margin: 0; }
 #stats small { color: #fff; font-size: 1rem; font-weight: 600; }
+.actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.actions button { padding: 6px 12px; margin: 0; }
+input[type="checkbox"] { display: inline; width: 20px; height: 20px; accent-color: #7c3aed; }
+input.marks { width: 90px; margin: 0; }
+h3 { margin: 22px 0 10px; font-size: 1rem; }

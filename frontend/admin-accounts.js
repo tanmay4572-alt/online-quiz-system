@@ -11,11 +11,7 @@ function deleteButton(question, path, body) {
 }
 
 async function load() {
-  const { students, admins, me } = await api("/api/admin/accounts");
-  document.getElementById("students").replaceChildren(...students.map((s) =>
-    tableRow([s.name, s.email, s.course || "-", deleteButton(
-      `Delete ${s.name}'s account and all their results? This cannot be undone.`,
-      `/api/admin/students/${s.id}/delete`, () => ({}))])));
+  const { admins, me } = await api("/api/admin/accounts");
   document.getElementById("admins").replaceChildren(...admins.map((a) =>
     tableRow([a.username, a.id === me ? "You are logged in" : deleteButton(
       `Delete admin "${a.username}"? This cannot be undone.`,

@@ -3,19 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Quiz Login</title>
+  <title>Student Login</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main>
-<h1>Online Quiz</h1>
-<form id="login">
-  <select id="role"><option value="student">Student</option><option value="admin">Admin</option></select>
-  <input id="user" placeholder="Email (admin: username)" required>
+<h1>Student Login</h1>
+<form id="login" data-role="student">
+  <input id="user" type="email" placeholder="Email" required>
   <input id="password" type="password" placeholder="Password" required>
   <button>Login</button>
 </form>
 <p>No account? <a href="register.html">Create an account</a></p>
+<p><a href="admin-login.html">Admin login</a></p>
 <p id="message"></p>
 </main>
 <script src="api.js"></script>

@@ -12,10 +12,14 @@ Marks, percentage and Pass/Fail are calculated automatically.
 
 **Admin**
 - Create an admin account (needs the admin special password)
-- Add and delete subjects
+- Add, edit, activate, deactivate and delete students
+- Add, edit and delete subjects
+- Question bank with add, edit, delete and filters
+- Select bank questions for a quiz and set marks
 - Create quizzes and add or remove questions
 - See and delete student submissions
-- Delete student and admin accounts
+- Delete admin accounts
+- Separate login screens for admin and student
 
 ## Tools used
 
@@ -42,7 +46,7 @@ python backend/app.py
 ```
 
 `setup_db.py` is needed only the first time. It asks for your MySQL root password.
-Then open http://127.0.0.1:5000
+Then open http://127.0.0.1:5000 (student login). Admin login is at http://127.0.0.1:5000/admin-login.html
 
 ### Demo logins (for local testing only)
 

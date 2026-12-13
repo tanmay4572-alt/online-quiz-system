@@ -27,3 +27,12 @@ Errors come back as {"error": "message"}.
 | GET | /api/admin/accounts | | students, admins, me |
 | POST | /api/admin/students/<id>/delete | {} | ok |
 | POST | /api/admin/admins/<id>/delete | admin_code | ok |
+| POST | /api/admin/subjects/<id> | name, description | id |
+| GET, POST | /api/admin/students | name, email, mobile, course, password | list, or id |
+| POST | /api/admin/students/<id> | same (blank password keeps the old one) | id |
+| POST | /api/admin/students/<id>/status | active | ok |
+| GET, POST | /api/admin/questions | filters: subject_id, difficulty. To add: question fields | list, or id |
+| POST | /api/admin/questions/<id> | question fields | id |
+| POST | /api/admin/questions/<id>/delete | {} | ok |
+| GET | /api/admin/quizzes/<id>/available | | questions not yet in the quiz |
+| POST | /api/admin/quizzes/<id>/select | items: [{id, marks}] | ok |

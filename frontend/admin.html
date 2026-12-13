@@ -10,28 +10,18 @@
 <main>
   <header class="hero">
     <div><h1>Admin Dashboard</h1><p>Here is how your quizzes are doing</p></div>
-    <nav><a href="admin.html">Dashboard</a><a href="admin-quizzes.html">Quizzes &amp; questions</a><a href="admin-results.html">Student results</a><a href="admin-accounts.html">Accounts</a><button id="logout">Logout</button></nav>
+    <nav><a href="admin.html">Dashboard</a><a href="admin-students.html">Students</a><a href="admin-subjects.html">Subjects</a><a href="admin-questions.html">Question bank</a><a href="admin-quizzes.html">Quizzes</a><a href="admin-results.html">Results</a><a href="admin-accounts.html">Admins</a><button id="logout">Logout</button></nav>
   </header>
 
   <ul id="stats"></ul>
 
-  <div class="columns">
-    <section>
-      <h2>Recent attempts</h2>
-      <table>
-        <thead><tr><th>Student</th><th>Quiz</th><th>Score</th><th>Result</th></tr></thead>
-        <tbody id="recent"></tbody>
-      </table>
-    </section>
-    <section>
-      <h2>Subjects</h2>
-      <form id="add">
-        <input id="name" placeholder="New subject" maxlength="80" required>
-        <button>Add</button>
-      </form>
-      <ul id="subjects"></ul>
-    </section>
-  </div>
+  <section>
+    <h2>Recent attempts</h2>
+    <table>
+      <thead><tr><th>Student</th><th>Quiz</th><th>Score</th><th>Result</th></tr></thead>
+      <tbody id="recent"></tbody>
+    </table>
+  </section>
   <p id="message"></p>
 </main>
 <script src="api.js"></script>

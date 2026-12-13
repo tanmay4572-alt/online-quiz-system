@@ -17,5 +17,10 @@ document.getElementById("register").onsubmit = async (event) => {
     : ["role", "name", "email", "mobile", "course", "password"];
   const body = Object.fromEntries(fields.map((id) => [id, document.getElementById(id).value]));
   await api("/api/register", body);
-  location.href = "index.html?registered=1";
+  location.href = (role.value === "admin" ? "admin-login.html" : "index.html") + "?registered=1";
 };
+
+if (new URLSearchParams(location.search).get("type") === "admin") {
+  role.value = "admin";
+  role.onchange();
+}
