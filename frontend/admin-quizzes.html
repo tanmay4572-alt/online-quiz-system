@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quizzes and Questions</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="admin wide">
+<main>
+  <header class="hero">
+    <div><h1>Quizzes &amp; Questions</h1><p>Create a quiz, then add its questions</p></div>
+    <nav><a href="admin.html">Dashboard</a><a href="admin-quizzes.html">Quizzes &amp; questions</a><a href="admin-results.html">Student results</a><a href="admin-accounts.html">Accounts</a><button id="logout">Logout</button></nav>
+  </header>
+  <section>
+    <h2>1. Create a quiz</h2>
+    <p>Need a new subject? Add it on the <a href="admin.html">Dashboard</a> first.</p>
+    <form id="quiz-form" class="grid">
+      <label>Title<input id="title" maxlength="150" required></label>
+      <label>Subject<select id="subject_id" required></select></label>
+      <label>Duration (minutes)<input id="duration_minutes" type="number" min="1" value="10" required></label>
+      <label>Pass percentage<input id="passing_percentage" type="number" min="0" max="100" value="40" required></label>
+      <label>Start<input id="start_date" type="datetime-local" required></label>
+      <label>End<input id="end_date" type="datetime-local" required></label>
+      <label class="full">Description<input id="description"></label>
+      <button>Create quiz</button>
+    </form>
+  </section>
+  <section>
+    <h2>2. Add questions</h2>
+    <label>Quiz<select id="quiz"></select></label>
+    <button id="toggle" type="button"></button>
+    <form id="question-form" class="grid">
+      <label class="full">Question<textarea id="question" rows="3" required></textarea></label>
+      <label>Option A<input id="option_a" maxlength="255" required></label>
+      <label>Option B<input id="option_b" maxlength="255" required></label>
+      <label>Option C<input id="option_c" maxlength="255" required></label>
+      <label>Option D<input id="option_d" maxlength="255" required></label>
+      <label>Correct answer<select id="correct_option"><option>A</option><option>B</option><option>C</option><option>D</option></select></label>
+      <label>Marks<input id="marks" type="number" min="1" value="1" required></label>
+      <label>Difficulty<select id="difficulty"><option>Easy</option><option>Medium</option><option>Hard</option></select></label>
+      <button>Add question</button>
+    </form>
+    <ol id="questions"></ol>
+  </section>
+<p id="message"></p>
+</main>
+<script src="api.js"></script>
+<script src="admin-quizzes.js"></script>
+</body>
+</html>

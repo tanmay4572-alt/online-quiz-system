@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Results</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="admin wide">
+<main>
+  <header class="hero">
+    <div><h1>Student Results</h1><p>Who took which test, and how they did</p></div>
+    <nav><a href="admin.html">Dashboard</a><a href="admin-quizzes.html">Quizzes &amp; questions</a><a href="admin-results.html">Student results</a><a href="admin-accounts.html">Accounts</a><button id="logout">Logout</button></nav>
+  </header>
+  <section>
+    <input id="search" placeholder="Search by student, email, quiz or subject">
+    <table><thead><tr><th>Student</th><th>Quiz</th><th>Subject</th><th>Marks</th><th>Score</th><th>Result</th><th>Date</th><th>Action</th></tr></thead>
+    <tbody id="results"></tbody></table>
+  </section>
+<p id="message"></p>
+</main>
+<script src="api.js"></script>
+<script src="admin-results.js"></script>
+</body>
+</html>

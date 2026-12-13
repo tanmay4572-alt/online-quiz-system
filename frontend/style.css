@@ -1,0 +1,66 @@
+* { box-sizing: border-box; }
+body { font-family: "Segoe UI", system-ui, sans-serif; margin: 0; min-height: 100vh; color: #1e1b3a;
+  background: linear-gradient(135deg, #4f46e5, #9333ea 55%, #ec4899); background-attachment: fixed; }
+main { max-width: 560px; margin: 48px auto; padding: 32px; background: #fff; border-radius: 24px;
+  box-shadow: 0 24px 60px rgba(30, 10, 80, .35); }
+h1 { margin: 0 0 16px; font-size: 2rem; }
+h2 { margin: 0 0 12px; font-size: 1.15rem; }
+ul { list-style: none; padding: 0; }
+input, select { display: block; width: 100%; margin: 10px 0; padding: 12px 14px; font: inherit;
+  border: 2px solid #e5e3f5; border-radius: 12px; }
+input:focus, select:focus { outline: none; border-color: #7c3aed; }
+input[type="radio"] { display: inline; width: auto; margin-right: 10px; accent-color: #7c3aed; }
+button { padding: 11px 22px; margin: 4px 6px 4px 0; font: inherit; font-weight: 600; color: #fff; border: 0;
+  border-radius: 12px; cursor: pointer; background: linear-gradient(135deg, #4f46e5, #9333ea); transition: transform .15s; }
+button:hover { transform: translateY(-2px); }
+#login button { width: 100%; }
+fieldset { border: 0; padding: 0; }
+legend { font-weight: 600; color: #7c3aed; }
+fieldset label { display: block; margin: 10px 0; padding: 14px; border: 2px solid #e5e3f5; border-radius: 12px; cursor: pointer; }
+fieldset label:has(input:checked) { border-color: #7c3aed; background: #f3efff; }
+#list li { display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  padding: 16px; margin: 12px 0; border-radius: 16px; background: #f5f3ff; }
+#message { color: #be123c; font-weight: 600; }
+
+/* Admin dashboard */
+body.admin main { max-width: 1040px; background: #f6f5fc; }
+.hero { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 28px;
+  border-radius: 18px; color: #fff; background: linear-gradient(135deg, #312e81, #6d28d9); }
+.hero h1, .hero p { margin: 0; }
+.hero button { background: rgba(255, 255, 255, .2); }
+#stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; }
+#stats li { display: flex; flex-direction: column; padding: 20px; border-radius: 18px; color: #fff; }
+#stats span { font-size: 1.6rem; }
+#stats strong { font-size: 2.2rem; }
+#stats li:nth-child(1) { background: linear-gradient(135deg, #1d4ed8, #0891b2); }
+#stats li:nth-child(2) { background: linear-gradient(135deg, #6d28d9, #a855f7); }
+#stats li:nth-child(3) { background: linear-gradient(135deg, #be185d, #f43f5e); }
+#stats li:nth-child(4) { background: linear-gradient(135deg, #c2410c, #f59e0b); }
+#stats li:nth-child(5) { background: linear-gradient(135deg, #047857, #10b981); }
+.columns { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; }
+.columns section { background: #fff; padding: 20px; border-radius: 18px; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 12px 8px; border-bottom: 1px solid #eeecf8; }
+.badge { padding: 3px 12px; border-radius: 99px; font-size: .85rem; font-weight: 600; background: #eeecf8; }
+.badge.Pass { background: #d1fae5; color: #065f46; }
+.badge.Fail { background: #ffe4e6; color: #9f1239; }
+#subjects li { display: inline-block; margin: 4px; padding: 6px 14px; border-radius: 99px; background: #f3efff; color: #5b21b6; }
+@media (max-width: 720px) { .columns { grid-template-columns: 1fr; } main { margin: 0; border-radius: 0; } }
+
+/* Navigation, forms and lists */
+a { color: #6d28d9; font-weight: 600; }
+body.wide main { max-width: 1040px; background: #f6f5fc; }
+.hero { flex-wrap: wrap; margin-bottom: 16px; }
+.hero nav { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.hero nav a { color: #fff; }
+section { background: #fff; padding: 20px; margin-bottom: 16px; border-radius: 18px; overflow-x: auto; }
+small { display: block; color: #6b6890; font-weight: 400; }
+textarea { display: block; width: 100%; margin: 10px 0; padding: 12px 14px; font: inherit; border: 2px solid #e5e3f5; border-radius: 12px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 4px 16px; align-items: end; }
+.grid .full { grid-column: 1 / -1; }
+[hidden] { display: none !important; }
+#questions li { list-style: decimal inside; padding: 14px; margin: 10px 0; border-radius: 12px; background: #f5f3ff; }
+#message.success { color: #047857; }
+button.danger { background: #e11d48; padding: 6px 14px; }
+.chip-delete { background: none; color: #be123c; padding: 0 0 0 8px; margin: 0; }
+#stats small { color: #fff; font-size: 1rem; font-weight: 600; }

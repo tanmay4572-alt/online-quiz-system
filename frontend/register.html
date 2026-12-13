@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create Account</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="">
+<main>
+  <h1>Create your account</h1>
+  <form id="register">
+    <select id="role"><option value="student">Student account</option><option value="admin">Admin account</option></select>
+    <div id="student-fields">
+    <input id="name" placeholder="Full name" maxlength="100" required>
+    <input id="email" type="email" placeholder="Email" maxlength="120" required>
+    <input id="mobile" type="tel" placeholder="Mobile number" maxlength="15">
+    <input id="course" placeholder="Course" maxlength="80">
+    </div>
+    <div id="admin-fields" hidden>
+    <input id="username" placeholder="Admin username" maxlength="50">
+    <input id="admin_code" type="password" placeholder="Admin special password">
+    </div>
+    <input id="password" type="password" placeholder="Password (6+ characters)" minlength="6" required>
+    <button>Create account</button>
+  </form>
+  <p><a href="index.html">Back to login</a></p>
+<p id="message"></p>
+</main>
+<script src="api.js"></script>
+<script src="register.js"></script>
+</body>
+</html>

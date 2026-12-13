@@ -1,0 +1,17 @@
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Private settings and local files
+.env
+*.log
+
+# Editor and system files
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Zip copies
+*.zip
