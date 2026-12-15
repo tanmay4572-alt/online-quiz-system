@@ -2,14 +2,18 @@
 import hmac
 import os
 import random
-from datetime import datetime, timedelta
-from functools import wraps
+from datetime import datetime
 from pathlib import Path
 
 from flask import Flask, abort, jsonify, request, session
+from werkzeug.exceptions import HTTPException
 from werkzeug.security import check_password_hash, generate_password_hash
 
-from db import connect, query, run
+import features
+import trivia
+from common import (being_attempted, deadline, error, finalize, get_attempt, is_late,
+                    login_required, read_question, run_all, saved_answers, text)
+from db import query, run
 
 FRONTEND = Path(__file__).resolve().parent.parent / "frontend"
 app = Flask(__name__, static_folder=str(FRONTEND), static_url_path="")
@@ -24,19 +28,15 @@ def only_json_posts():
     if request.method == "POST" and not request.is_json:
         abort(415)
 
-def login_required(role):
-    def decorator(view):
-        @wraps(view)
-        def wrapper(*args, **kwargs):
-            table = "admins" if role == "admin" else "students"
-            # A deleted or deactivated account is logged out at once
-            active = "" if role == "admin" else " AND is_active"
-            if session.get("role") != role or not query(
-                    f"SELECT id FROM {table} WHERE id=%s{active}", (session.get("user_id"),)):
-                return jsonify(error="Please log in"), 401
-            return view(*args, **kwargs)
-        return wrapper
-    return decorator
+app.register_blueprint(features.bp)
+app.register_blueprint(trivia.bp)
+
+@app.errorhandler(HTTPException)
+def json_errors(problem):
+    """API errors are always JSON, so the screens can show a message."""
+    if request.path.startswith("/api/"):
+        return jsonify(error=problem.description), problem.code
+    return problem
 
 @app.get("/")
 def home():
@@ -111,9 +111,13 @@ AVAILABLE = """q.is_active AND NOW() BETWEEN q.start_date AND q.end_date
 @app.get("/api/quizzes")
 @login_required("student")
 def quizzes():
-    return jsonify(query(f"""SELECT q.id, q.title, q.duration_minutes, q.total_questions, s.name AS subject
+    return jsonify(query(f"""SELECT q.id, q.title, q.description, q.duration_minutes, q.total_questions,
+        s.name AS subject, CAST(q.passing_percentage AS DOUBLE) AS passing,
+        DATE_FORMAT(q.end_date, '%d %b %Y') AS closes,
+        EXISTS (SELECT 1 FROM quiz_attempts a WHERE a.quiz_id=q.id AND a.student_id=%s
+                AND a.status='in_progress') AS resume
         FROM quizzes q JOIN subjects s ON s.id=q.subject_id
-        WHERE {AVAILABLE} ORDER BY s.name, q.title"""))
+        WHERE {AVAILABLE} ORDER BY s.name, q.title""", (session["user_id"],)))
 
 @app.post("/api/quizzes/<int:quiz_id>/start")
 @login_required("student")
@@ -128,67 +132,29 @@ def start(quiz_id):
         (session["user_id"], quiz_id, datetime.now()))
     return jsonify(attempt_id=attempt_id)
 
-def get_attempt(attempt_id):
-    rows = query("""SELECT a.*, q.title, q.duration_minutes, q.passing_percentage
-                    FROM quiz_attempts a JOIN quizzes q ON q.id=a.quiz_id
-                    WHERE a.id=%s AND a.student_id=%s""", (attempt_id, session["user_id"]))
-    if not rows:
-        abort(404)
-    return rows[0]
-
-def deadline(a):
-    return a["started_at"] + timedelta(minutes=a["duration_minutes"])
-
 @app.get("/api/attempts/<int:attempt_id>")
 @login_required("student")
 def attempt(attempt_id):
     a = get_attempt(attempt_id)
+    if a["status"] == "in_progress" and is_late(a):
+        finalize(a, {})  # time ran out while the page was closed
+        return jsonify(finished=True)
     if a["status"] != "in_progress":
         return jsonify(finished=True)
     # correct_option is deliberately NOT selected
-    questions = query("""SELECT q.id, q.question, q.option_a, q.option_b, q.option_c, q.option_d
+    questions = query("""SELECT q.id, q.question, q.option_a, q.option_b, q.option_c, q.option_d, qq.marks
         FROM quiz_questions qq JOIN questions q ON q.id=qq.question_id
         WHERE qq.quiz_id=%s ORDER BY q.id""", (a["quiz_id"],))
     random.Random(attempt_id).shuffle(questions)  # same order after a refresh
     seconds = max(0, int((deadline(a) - datetime.now()).total_seconds()))
-    return jsonify(title=a["title"], seconds=seconds, questions=questions)
+    return jsonify(title=a["title"], seconds=seconds, questions=questions,
+                   answers=saved_answers(attempt_id))
 
 @app.post("/api/attempts/<int:attempt_id>/submit")
 @login_required("student")
 def submit(attempt_id):
-    a = get_attempt(attempt_id)
-    now = datetime.now()
-    late = now > deadline(a) + timedelta(seconds=15)  # 15 s allowance for network delay
-    answers = request.get_json().get("answers", {})
-    con = connect()
-    try:
-        cur = con.cursor(dictionary=True)
-        # Only the first submission can change the status
-        cur.execute("""UPDATE quiz_attempts SET status=%s, submitted_at=%s
-                       WHERE id=%s AND status='in_progress'""",
-                    ("expired" if late else "submitted", now, attempt_id))
-        if cur.rowcount == 1:
-            cur.execute("""SELECT q.id, q.correct_option, qq.marks FROM quiz_questions qq
-                           JOIN questions q ON q.id=qq.question_id WHERE qq.quiz_id=%s""", (a["quiz_id"],))
-            total = obtained = 0
-            for q in cur.fetchall():
-                chosen = None if late else answers.get(str(q["id"]))
-                if chosen not in ("A", "B", "C", "D"):
-                    chosen = None
-                correct = chosen == q["correct_option"]
-                marks = q["marks"] if correct else 0
-                total += q["marks"]
-                obtained += marks
-                cur.execute("INSERT INTO student_answers VALUES (%s,%s,%s,%s,%s)",
-                            (attempt_id, q["id"], chosen, correct, marks))
-            percentage = round(obtained * 100 / total, 2) if total else 0
-            result_text = "Pass" if percentage >= a["passing_percentage"] else "Fail"
-            cur.execute("""UPDATE quiz_attempts SET total_marks=%s, obtained_marks=%s,
-                           percentage=%s, result=%s WHERE id=%s""",
-                        (total, obtained, percentage, result_text, attempt_id))
-        con.commit()
-    finally:
-        con.close()
+    data = request.get_json(silent=True) or {}
+    finalize(get_attempt(attempt_id), data.get("answers", {}))
     return jsonify(ok=True)
 
 @app.get("/api/attempts/<int:attempt_id>/result")
@@ -199,12 +165,6 @@ def result(attempt_id):
         return jsonify(error="Not submitted yet"), 409
     return jsonify({k: a[k] for k in ("title", "result", "status", "obtained_marks",
                                      "total_marks", "percentage")})
-
-def error(message, code=400):
-    return jsonify(error=message), code
-
-def text(data, key):
-    return str(data.get(key) or "").strip()
 
 # ---------- Student account and history ----------
 @app.post("/api/register")
@@ -253,7 +213,8 @@ def history():
 @app.get("/api/admin/quizzes")
 @login_required("admin")
 def admin_quizzes():
-    return jsonify(query("""SELECT q.id, q.title, q.is_active, q.total_questions, s.name AS subject
+    return jsonify(query("""SELECT q.id, q.title, q.is_active, q.total_questions, q.duration_minutes,
+        DATE_FORMAT(q.end_date, '%d %b %Y') AS closes, s.name AS subject
         FROM quizzes q JOIN subjects s ON s.id=q.subject_id ORDER BY q.id DESC"""))
 
 @app.post("/api/admin/quizzes")
@@ -284,29 +245,9 @@ def quiz_status(quiz_id):
     run("UPDATE quizzes SET is_active=%s WHERE id=%s", (bool(request.get_json().get("active")), quiz_id))
     return jsonify(ok=True)
 
-def being_attempted(quiz_id):
-    return query("""SELECT a.id FROM quiz_attempts a JOIN quizzes q ON q.id=a.quiz_id
-        WHERE a.quiz_id=%s AND a.status='in_progress'
-        AND a.started_at > NOW() - INTERVAL q.duration_minutes MINUTE""", (quiz_id,))
-
 def update_count(quiz_id):
     run("""UPDATE quizzes SET total_questions=
         (SELECT COUNT(*) FROM quiz_questions WHERE quiz_id=%s) WHERE id=%s""", (quiz_id, quiz_id))
-
-def read_question(data):
-    """Returns (fields, None) if the question is valid, else (None, message)."""
-    question = text(data, "question")
-    options = [text(data, "option_" + x) for x in "abcd"]
-    correct, difficulty = data.get("correct_option"), data.get("difficulty")
-    try:
-        marks = int(data.get("marks"))
-    except (TypeError, ValueError):
-        marks = 0
-    if not question or not all(options) or any(len(o) > 255 for o in options):
-        return None, "Enter the question and all four options"
-    if correct not in ("A", "B", "C", "D") or difficulty not in ("Easy", "Medium", "Hard") or marks < 1:
-        return None, "Check the correct answer, marks and difficulty"
-    return (question, options, correct, marks, difficulty), None
 
 @app.get("/api/admin/quizzes/<int:quiz_id>/questions")
 @login_required("admin")
@@ -355,17 +296,6 @@ def admin_results():
         ORDER BY a.started_at DESC"""))
 
 # ---------- Admin: delete ----------
-def run_all(statements, value):
-    """Runs several deletes together: either all succeed or none."""
-    con = connect()
-    try:
-        cur = con.cursor()
-        for sql in statements:
-            cur.execute(sql, (value,))
-        con.commit()
-    finally:
-        con.close()
-
 @app.post("/api/admin/results/<int:attempt_id>/delete")
 @login_required("admin")
 def delete_result(attempt_id):
@@ -553,4 +483,5 @@ def select_questions(quiz_id):
     return jsonify(ok=True)
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    # Debug mode lets anyone who can reach the server run code, so it is opt-in
+    app.run(debug=os.getenv("FLASK_DEBUG") == "1")

@@ -78,3 +78,8 @@ CREATE TABLE student_answers (
   FOREIGN KEY (attempt_id) REFERENCES quiz_attempts(id),
   FOREIGN KEY (question_id) REFERENCES questions(id)
 );
+CREATE TABLE attempt_drafts (
+  attempt_id INT PRIMARY KEY,
+  answers TEXT NOT NULL,
+  FOREIGN KEY (attempt_id) REFERENCES quiz_attempts(id) ON DELETE CASCADE
+);

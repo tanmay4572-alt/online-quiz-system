@@ -3,26 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Student Dashboard</title>
+  <title>Quizzes | QuizDesk</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2314213d'/><circle cx='16' cy='16' r='7' fill='%23e9a100'/></svg>">
   <link rel="stylesheet" href="style.css">
+  <script src="theme.js"></script>
 </head>
-<body class="wide">
-<main>
-  <header class="hero">
-    <div><h1>Student Dashboard</h1><p>Pick a subject and test yourself</p></div>
-    <nav><button id="logout">Logout</button></nav>
+<body data-role="student" data-menu>
+<main class="page">
+  <header class="page-head">
+    <div><h1>Quizzes</h1><p>Choose a quiz. The timer starts when you press Start.</p></div>
   </header>
+  <ul id="stats" class="stats"></ul>
   <section>
-    <h2>Choose a subject</h2>
-    <select id="subject"></select>
-    <ul id="list"></ul>
+    <h2>Available quizzes</h2>
+    <div class="toolbar">
+      <label>Search<input id="search" type="search" placeholder="Quiz name"></label>
+      <label>Subject<select id="subject"></select></label>
+    </div>
+    <ul id="list" class="cards"></ul>
   </section>
-  <section>
-    <h2>My results</h2>
-    <table><thead><tr><th>Quiz</th><th>Subject</th><th>Score</th><th>Result</th><th>Date</th></tr></thead>
-    <tbody id="history"></tbody></table>
-  </section>
-<p id="message"></p>
 </main>
 <script src="api.js"></script>
 <script src="student.js"></script>

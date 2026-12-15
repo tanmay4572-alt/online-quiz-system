@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leaderboard | QuizDesk</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2314213d'/><circle cx='16' cy='16' r='7' fill='%23e9a100'/></svg>">
+  <link rel="stylesheet" href="style.css">
+  <script src="theme.js"></script>
+</head>
+<body data-role="student" data-menu>
+<main class="page">
+  <header class="page-head">
+    <div><h1>Leaderboard</h1><p>Ranked by first attempt. Faster time wins a tie.</p></div>
+  </header>
+  <section>
+    <div class="toolbar"><label>Quiz<select id="quiz"></select></label></div>
+    <div class="table-wrap"><table><thead><tr><th>Rank</th><th>Student</th><th>Score</th><th>Time taken</th></tr></thead><tbody id="rows"></tbody></table></div>
+  </section>
+</main>
+<script src="api.js"></script>
+<script src="leaderboard.js"></script>
+</body>
+</html>

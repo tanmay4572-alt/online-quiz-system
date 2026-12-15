@@ -36,3 +36,25 @@ Errors come back as {"error": "message"}.
 | POST | /api/admin/questions/<id>/delete | {} | ok |
 | GET | /api/admin/quizzes/<id>/available | | questions not yet in the quiz |
 | POST | /api/admin/quizzes/<id>/select | items: [{id, marks}] | ok |
+
+## Added APIs
+
+| Method | Address | Who | Send | Get back |
+|---|---|---|---|---|
+| GET | /api/me | both | | role, name (students also email, mobile, course) |
+| POST | /api/profile | student | name, mobile, course | ok |
+| POST | /api/password | both | current, new | ok |
+| GET | /api/stats | student | | taken, passed, average, best, subjects |
+| GET | /api/leaderboard | student | ?quiz_id | quizzes, quiz_id, rows |
+| POST | /api/attempts/<id>/answers | student | answers | ok (autosave) |
+| GET | /api/attempts/<id>/review | student | | reveal, closes, questions |
+| GET | /api/admin/analytics | admin | | outcome, subjects, daily, today, hardest |
+| GET | /api/admin/results.csv | admin | | CSV file |
+| GET, POST | /api/admin/quizzes/<id> | admin | title, duration_minutes, passing_percentage, start_date, end_date, description | quiz, or id |
+| POST | /api/admin/quizzes/<id>/delete | admin | {} | ok |
+| GET | /api/admin/trivia/categories | admin | | list of id, name |
+| POST | /api/admin/trivia/preview | admin | category, difficulty, amount | questions |
+| POST | /api/admin/trivia/import | admin | subject_id, questions | added, skipped |
+
+Changed: GET /api/quizzes now also returns description, passing, closes, resume.
+GET /api/attempts/<id> now also returns saved answers and each question's marks.

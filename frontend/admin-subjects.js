@@ -1,4 +1,3 @@
-const $ = (id) => document.getElementById(id);
 let editing = null;
 
 function startEdit(subject) {
@@ -7,21 +6,22 @@ function startEdit(subject) {
   $("description").value = subject ? subject.description || "" : "";
   $("form-title").textContent = subject ? `Edit ${subject.name}` : "Add a subject";
   $("cancel").hidden = !subject;
+  if (subject) $("form").scrollIntoView({ behavior: "smooth", block: "center" });
 }
 
 async function load() {
   const subjects = await api("/api/admin/subjects");
-  $("rows").replaceChildren(...subjects.map((s) => {
-    const actions = make("div", "");
-    actions.className = "actions";
-    actions.append(button("Edit", () => startEdit(s)), button("Delete", async () => {
-      if (!confirm(`Delete "${s.name}"? Its quizzes, questions and student results will also be deleted. This cannot be undone.`)) return;
+  fillTable("rows", subjects.map((s) => {
+    const actions = make("div", "", "actions");
+    actions.append(button("Edit", () => startEdit(s), "quiet small"), button("Delete", async () => {
+      if (!(await ask(`Delete ${s.name}?`, "Its quizzes, questions and student results will also be deleted. This cannot be undone."))) return;
       await api(`/api/admin/subjects/${s.id}/delete`, {});
       startEdit(null);
+      say("Subject deleted.");
       load();
-    }, "danger"));
+    }, "danger small"));
     return tableRow([String(s.id), s.name, s.description || "-", actions]);
-  }));
+  }), "Add your first subject above.");
 }
 
 $("form").onsubmit = async (event) => {

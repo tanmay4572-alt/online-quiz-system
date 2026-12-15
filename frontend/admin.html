@@ -3,26 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Admin Dashboard</title>
+  <title>Dashboard | QuizDesk</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2314213d'/><circle cx='16' cy='16' r='7' fill='%23e9a100'/></svg>">
   <link rel="stylesheet" href="style.css">
+  <script src="theme.js"></script>
 </head>
-<body class="admin wide">
-<main>
-  <header class="hero">
-    <div><h1>Admin Dashboard</h1><p>Here is how your quizzes are doing</p></div>
-    <nav><a href="admin.html">Dashboard</a><a href="admin-students.html">Students</a><a href="admin-subjects.html">Subjects</a><a href="admin-questions.html">Question bank</a><a href="admin-quizzes.html">Quizzes</a><a href="admin-results.html">Results</a><a href="admin-accounts.html">Admins</a><button id="logout">Logout</button></nav>
+<body data-role="admin" data-menu>
+<main class="page">
+  <header class="page-head">
+    <div><h1>Dashboard</h1><p>How your quizzes are doing.</p></div>
   </header>
-
-  <ul id="stats"></ul>
-
-  <section>
-    <h2>Recent attempts</h2>
-    <table>
-      <thead><tr><th>Student</th><th>Quiz</th><th>Score</th><th>Result</th></tr></thead>
-      <tbody id="recent"></tbody>
-    </table>
-  </section>
-  <p id="message"></p>
+  <ul id="stats" class="stats"></ul>
+  <div class="columns">
+    <section><h2>Attempts in the last 14 days</h2><div id="daily" class="columns-chart"></div></section>
+    <section><h2>Pass and fail</h2><ul id="outcome" class="bars"></ul></section>
+    <section><h2>Average score by subject</h2><ul id="subjects" class="bars"></ul></section>
+    <section><h2>Hardest questions</h2><ul id="hardest" class="bars"></ul></section>
+  </div>
+  <section><h2>Recent attempts</h2><div class="table-wrap"><table><thead><tr><th>Student</th><th>Quiz</th><th>Score</th><th>Result</th></tr></thead><tbody id="recent"></tbody></table></div></section>
 </main>
 <script src="api.js"></script>
 <script src="admin.js"></script>

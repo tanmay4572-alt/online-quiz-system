@@ -3,20 +3,32 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Student Login</title>
+  <title>Student login | QuizDesk</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2314213d'/><circle cx='16' cy='16' r='7' fill='%23e9a100'/></svg>">
   <link rel="stylesheet" href="style.css">
+  <script src="theme.js"></script>
 </head>
-<body>
-<main>
-<h1>Student Login</h1>
-<form id="login" data-role="student">
-  <input id="user" type="email" placeholder="Email" required>
-  <input id="password" type="password" placeholder="Password" required>
-  <button>Login</button>
-</form>
-<p>No account? <a href="register.html">Create an account</a></p>
-<p><a href="admin-login.html">Admin login</a></p>
-<p id="message"></p>
+<body data-role="student">
+<main class="auth">
+  <div class="auth-art">
+    <span class="brand"><span class="marks-logo"><i></i><i></i><i></i></span>QuizDesk</span>
+    <div class="sheet" aria-hidden="true"><div><b>1</b><i>A</i><i class="on" style="--d:0.3s">B</i><i>C</i><i>D</i></div><div><b>2</b><i class="on" style="--d:0.6s">A</i><i>B</i><i>C</i><i>D</i></div><div><b>3</b><i>A</i><i>B</i><i>C</i><i class="on" style="--d:0.8999999999999999s">D</i></div><div><b>4</b><i>A</i><i>B</i><i class="on" style="--d:1.2s">C</i><i>D</i></div><div><b>5</b><i>A</i><i class="on" style="--d:1.5s">B</i><i>C</i><i>D</i></div></div>
+    <div><h2>Timed quizzes, marked the moment you submit.</h2><p>Pick a subject, answer against the clock and see how you are improving.</p></div>
+  </div>
+  <div class="auth-main">
+    <div class="auth-card">
+      <span class="brand"><span class="marks-logo"><i></i><i></i><i></i></span>QuizDesk</span>
+      <h1>Student login</h1>
+      <form id="login" data-role="student">
+        <label>Email<input id="user" type="email" autocomplete="username" required></label>
+        <label class="password">Password<input id="password" type="password" autocomplete="current-password" required></label>
+        <button>Log in</button>
+      </form>
+      <p id="message" role="status"></p>
+      <p>New here? <a href="register.html">Create an account</a></p>
+      <p><a href="admin-login.html">Log in as admin</a></p>
+    </div>
+  </div>
 </main>
 <script src="api.js"></script>
 <script src="login.js"></script>

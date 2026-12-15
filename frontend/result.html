@@ -3,15 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Result</title>
+  <title>Result | QuizDesk</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2314213d'/><circle cx='16' cy='16' r='7' fill='%23e9a100'/></svg>">
   <link rel="stylesheet" href="style.css">
+  <script src="theme.js"></script>
 </head>
-<body>
-<main>
-<h1 id="title"></h1>
-<p id="marks"></p>
-<a href="student.html">Back to quizzes</a>
-<p id="message"></p>
+<body data-role="student" data-menu>
+<main class="page">
+  <header class="page-head">
+    <div><h1>Result</h1><p></p></div><div class="actions"><button id="print" class="quiet">Print</button><a class="button" href="student.html">Back to quizzes</a></div>
+  </header>
+  <section class="score" id="score"></section>
+  <section id="review-section" hidden><h2>Your answers</h2><p class="muted" id="review-note"></p><ol id="review" class="review"></ol></section>
 </main>
 <script src="api.js"></script>
 <script src="result.js"></script>

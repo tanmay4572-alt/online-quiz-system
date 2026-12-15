@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My account | QuizDesk</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2314213d'/><circle cx='16' cy='16' r='7' fill='%23e9a100'/></svg>">
+  <link rel="stylesheet" href="style.css">
+  <script src="theme.js"></script>
+</head>
+<body data-role="student" data-menu>
+<main class="page">
+  <header class="page-head">
+    <div><h1>My account</h1><p>Keep your details and password up to date.</p></div>
+  </header>
+  <div class="columns">
+    <section id="details" hidden>
+      <h2>Your details</h2>
+      <form id="profile" class="grid">
+        <label class="full">Full name<input id="name" maxlength="100" required></label>
+        <label class="full">Email (cannot be changed here)<input id="email" disabled></label>
+        <label>Mobile<input id="mobile" type="tel" maxlength="15"></label>
+        <label>Course<input id="course" maxlength="80"></label>
+        <button>Save details</button>
+      </form>
+    </section>
+    <section>
+      <h2>Change password</h2>
+      <form id="password-form" class="grid">
+        <label class="full password">Current password<input id="current" type="password" autocomplete="current-password" required></label>
+        <label class="full password">New password<input id="new" type="password" minlength="6" autocomplete="new-password" required></label>
+        <button>Change password</button>
+      </form>
+    </section>
+  </div>
+</main>
+<script src="api.js"></script>
+<script src="profile.js"></script>
+</body>
+</html>

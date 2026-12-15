@@ -3,29 +3,44 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Create Account</title>
+  <title>Create account | QuizDesk</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2314213d'/><circle cx='16' cy='16' r='7' fill='%23e9a100'/></svg>">
   <link rel="stylesheet" href="style.css">
+  <script src="theme.js"></script>
 </head>
-<body class="">
-<main>
-  <h1>Create your account</h1>
-  <form id="register">
-    <select id="role"><option value="student">Student account</option><option value="admin">Admin account</option></select>
-    <div id="student-fields">
-    <input id="name" placeholder="Full name" maxlength="100" required>
-    <input id="email" type="email" placeholder="Email" maxlength="120" required>
-    <input id="mobile" type="tel" placeholder="Mobile number" maxlength="15">
-    <input id="course" placeholder="Course" maxlength="80">
+<body data-role="student">
+<main class="auth">
+  <div class="auth-art">
+    <span class="brand"><span class="marks-logo"><i></i><i></i><i></i></span>QuizDesk</span>
+    <div class="sheet" aria-hidden="true"><div><b>1</b><i>A</i><i class="on" style="--d:0.3s">B</i><i>C</i><i>D</i></div><div><b>2</b><i class="on" style="--d:0.6s">A</i><i>B</i><i>C</i><i>D</i></div><div><b>3</b><i>A</i><i>B</i><i>C</i><i class="on" style="--d:0.8999999999999999s">D</i></div><div><b>4</b><i>A</i><i>B</i><i class="on" style="--d:1.2s">C</i><i>D</i></div><div><b>5</b><i>A</i><i class="on" style="--d:1.5s">B</i><i>C</i><i>D</i></div></div>
+    <div><h2>Your answer sheet starts here.</h2><p>One account keeps every attempt, score and ranking together.</p></div>
+  </div>
+  <div class="auth-main">
+    <div class="auth-card">
+      <span class="brand"><span class="marks-logo"><i></i><i></i><i></i></span>QuizDesk</span>
+      <h1>Create your account</h1>
+      <form id="register">
+        <div class="segmented" role="group" aria-label="Account type">
+          <button type="button" data-type="student" aria-pressed="true">Student</button>
+          <button type="button" data-type="admin" aria-pressed="false">Admin</button>
+        </div>
+        <div id="student-fields" class="grid">
+          <label class="full">Full name<input id="name" maxlength="100" autocomplete="name" required></label>
+          <label class="full">Email<input id="email" type="email" maxlength="120" autocomplete="email" required></label>
+          <label>Mobile<input id="mobile" type="tel" maxlength="15" autocomplete="tel"></label>
+          <label>Course<input id="course" maxlength="80"></label>
+        </div>
+        <div id="admin-fields" class="grid" hidden>
+          <label class="full">Username<input id="username" maxlength="50"></label>
+          <label class="full">Admin special password<input id="admin_code" type="password" autocomplete="off"></label>
+        </div>
+        <label class="password">Password (6 or more characters)<input id="password" type="password" minlength="6" autocomplete="new-password" required></label>
+        <button>Create account</button>
+      </form>
+      <p id="message" role="status"></p>
+      <p><a id="back" href="index.html">Back to login</a></p>
     </div>
-    <div id="admin-fields" hidden>
-    <input id="username" placeholder="Admin username" maxlength="50">
-    <input id="admin_code" type="password" placeholder="Admin special password">
-    </div>
-    <input id="password" type="password" placeholder="Password (6+ characters)" minlength="6" required>
-    <button>Create account</button>
-  </form>
-  <p><a href="index.html">Back to login</a></p>
-<p id="message"></p>
+  </div>
 </main>
 <script src="api.js"></script>
 <script src="register.js"></script>
